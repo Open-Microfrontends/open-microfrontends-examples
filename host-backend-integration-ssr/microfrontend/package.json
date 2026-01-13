@@ -32,15 +32,16 @@
     "css-loader": "^7.1.2",
     "style-loader": "^4.0.0",
     "vue-loader": "^17.4.2",
-    "nodemon": "^3.1.10"
+    "nodemon": "^3.1.10",
+    "cross-env": "^10.1.0"
   },
   "scripts": {
     "generate": "omg ../microfrontends.yaml src/_generated -t renderers,renderersServerSide",
     "type-check": "vue-tsc --noEmit",
-    "build:client": "NODE_OPTIONS='--loader ts-node/esm' webpack --config webpack.config.client.ts",
-    "build:server": "NODE_OPTIONS='--loader ts-node/esm' webpack --config webpack.config.server.ts",
+    "build:client": "cross-env NODE_OPTIONS=\"--loader ts-node/esm\" webpack --config webpack.config.client.ts",
+    "build:server": "cross-env NODE_OPTIONS=\"--loader ts-node/esm\" webpack --config webpack.config.server.ts",
     "build": "npm run build:client && npm run build:server && cpy ../microfrontends.yaml dist --flat",
     "start": "npm run build && node dist/server",
-    "dev": "NODE_ENV=development nodemon --watch src/server --ext ts --exec \"npm run build:server && node dist/server\""
+    "dev": "cross-env NODE_ENV=development nodemon --watch src/server --ext ts --exec \"npm run build:server && node dist/server\""
   }
 }
