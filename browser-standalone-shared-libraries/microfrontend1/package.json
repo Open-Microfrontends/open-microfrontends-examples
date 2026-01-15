@@ -27,13 +27,14 @@
     "sass": "^1.93.2",
     "sass-loader": "^16.0.5",
     "css-loader": "^7.1.2",
-    "style-loader": "^4.0.0"
+    "style-loader": "^4.0.0",
+    "cross-env": "^10.1.0"
   },
   "scripts": {
     "generate": "omg ../microfrontends1.yaml src/_generated -t renderers",
     "type-check": "tsc --noEmit",
-    "build": "NODE_OPTIONS='--loader ts-node/esm' webpack --mode=production && cpy ../microfrontends1.yaml dist --rename=microfrontends.yaml --flat",
-    "dev": "NODE_OPTIONS='--loader ts-node/esm' webpack serve --mode=development",
+    "build": "cross-env NODE_OPTIONS=\"--loader ts-node/esm\" webpack --mode=production && cpy ../microfrontends1.yaml dist --rename=microfrontends.yaml --flat",
+    "dev": "cross-env NODE_OPTIONS=\"--loader ts-node/esm\" webpack serve --mode=development",
     "start": "npm run build && http-server dist -p 7810 --cors -c-1"
   }
 }
